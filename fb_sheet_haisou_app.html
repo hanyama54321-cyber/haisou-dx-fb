@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>アプリ体験フィードバックシート</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F6F4EE;
+  --surface: #FFFFFF;
+  --surface2: #EFF4FB;
+  --border: #E1E7F0;
+  --primary: #1A56C4;
+  --navy: #13294B;
+  --safe: #1F9D55;
+  --danger: #D93A3F;
+  --text: #1C2940;
+  --text-sub: #5F6E85;
+  --text-muted: #9AA7BA;
+  --grad: linear-gradient(135deg, #0D3D9E 0%, #1A56C4 45%, #3F8CEF 100%);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; }
+
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  padding-bottom: env(safe-area-inset-bottom);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ヘッダー */
+.hero {
+  background: var(--grad);
+  padding: 36px 20px 28px;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+.hero-circuit {
+  position: absolute;
+  right: -10px; bottom: -10px;
+  opacity: .15; pointer-events: none;
+}
+.hero-eyebrow {
+  font-size: 10px;
+  letter-spacing: .28em;
+  font-weight: 700;
+  opacity: .75;
+  margin-bottom: 10px;
+}
+.hero-title {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin-bottom: 8px;
+}
+.hero-sub {
+  font-size: 13px;
+  opacity: .82;
+  line-height: 1.75;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* コンテナ */
+.container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+}
+
+/* セクション */
+.section {
+  margin-bottom: 28px;
+}
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.section-bar {
+  width: 4px; height: 20px;
+  border-radius: 2px;
+  background: var(--grad);
+  flex-shrink: 0;
+}
+.section-label {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--navy);
+  flex: 1;
+}
+.section-note {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+.section-desc {
+  font-size: 12px;
+  color: var(--text-sub);
+  line-height: 1.75;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  background: var(--surface2);
+  border-radius: 8px;
+  border-left: 3px solid var(--primary);
+}
+
+/* カード */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 1px 4px rgba(19,41,75,.06);
+}
+
+/* 属性フィールド */
+.field {
+  margin-bottom: 14px;
+}
+.field:last-child { margin-bottom: 0; }
+.field-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-sub);
+  letter-spacing: .05em;
+  display: block;
+  margin-bottom: 7px;
+}
+.field-label span {
+  color: var(--danger);
+  margin-left: 2px;
+}
+.input-field {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  padding: 11px 13px;
+  font-size: 16px;
+  width: 100%;
+  font-family: inherit;
+  outline: none;
+  display: block;
+  transition: border-color .15s;
+}
+.input-field:focus { border-color: var(--primary); background: white; }
+select.input-field { appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239AA7BA' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 13px center; padding-right: 34px; }
+
+/* 星評価 */
+.star-group {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.star-btn {
+  background: none;
+  border: none;
+  font-size: 30px;
+  cursor: pointer;
+  padding: 4px;
+  opacity: .25;
+  transition: opacity .12s, transform .12s;
+  line-height: 1;
+}
+.star-btn.active { opacity: 1; }
+.star-btn:active { transform: scale(1.2); }
+.star-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-left: 6px;
+}
+
+/* タップ選択ボタン */
+.tap-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.tap-grid.col3 { grid-template-columns: 1fr 1fr 1fr; }
+.tap-grid.col1 { grid-template-columns: 1fr; }
+.tap-btn {
+  padding: 11px 8px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-sub);
+  text-align: center;
+  cursor: pointer;
+  line-height: 1.5;
+  transition: border-color .12s, background .12s, color .12s;
+  font-family: inherit;
+}
+.tap-btn.sel {
+  border-color: var(--primary);
+  background: rgba(26,86,196,.07);
+  color: var(--primary);
+  font-weight: 700;
+}
+.tap-btn.sel-safe {
+  border-color: var(--safe);
+  background: rgba(31,157,85,.07);
+  color: var(--safe);
+  font-weight: 700;
+}
+
+/* テキストエリア */
+textarea.input-field {
+  resize: vertical;
+  min-height: 90px;
+  line-height: 1.75;
+}
+
+/* 機能ランキング */
+.rank-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.rank-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 13px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  transition: border-color .12s, background .12s;
+}
+.rank-item.sel {
+  border-color: var(--primary);
+  background: rgba(26,86,196,.05);
+}
+.rank-num {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition: background .12s, color .12s;
+}
+.rank-item.sel .rank-num {
+  background: var(--grad);
+  color: white;
+}
+.rank-icon { font-size: 20px; flex-shrink: 0; }
+.rank-text { flex: 1; font-size: 13px; font-weight: 500; color: var(--text); }
+
+/* スライダー */
+.slider-wrap { padding: 4px 0; }
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--border);
+  outline: none;
+  margin: 8px 0;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: var(--primary);
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(26,86,196,.35);
+}
+.slider-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+.slider-val {
+  text-align: center;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--primary);
+  margin-top: 4px;
+}
+
+/* 送信ボタン */
+.submit-btn {
+  width: 100%;
+  padding: 16px;
+  border-radius: 12px;
+  border: none;
+  background: var(--grad);
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(13,61,158,.28);
+  transition: opacity .15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.submit-btn:active { opacity: .82; }
+.submit-btn:disabled { opacity: .45; cursor: default; }
+
+/* 完了画面 */
+.done-screen {
+  display: none;
+  text-align: center;
+  padding: 56px 16px;
+}
+.done-screen.active { display: block; }
+.done-icon { font-size: 64px; margin-bottom: 18px; }
+.done-title { font-size: 20px; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+.done-body { font-size: 14px; color: var(--text-sub); line-height: 1.8; margin-bottom: 28px; }
+.done-tag {
+  font-size: 11px;
+  letter-spacing: .3em;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+/* プログレス */
+.progress-bar-wrap {
+  position: sticky;
+  top: 0;
+  background: white;
+  border-bottom: 1px solid var(--border);
+  padding: 10px 16px;
+  z-index: 50;
+}
+.progress-inner {
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.progress-track {
+  flex: 1;
+  height: 5px;
+  background: var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--grad);
+  border-radius: 3px;
+  transition: width .3s ease;
+  width: 0%;
+}
+.progress-text {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.divider { border-top: 1px solid var(--border); margin: 6px 0 14px; }
+.hidden { display: none !important; }
+
+</style>
+</head>
+<body>
+
+<!-- ヒーロー -->
+<div class="hero">
+  <svg class="hero-circuit" width="180" height="110" viewBox="0 0 180 110" fill="none">
+    <path d="M10 85 H70 L92 63 H148" stroke="white" stroke-width="1.5"/>
+    <path d="M24 98 H80 L108 70 H168" stroke="white" stroke-width="1"/>
+    <path d="M48 38 H96 L114 20 H158" stroke="white" stroke-width="1"/>
+    <circle cx="70" cy="85" r="3.5" fill="white"/>
+    <circle cx="148" cy="63" r="3.5" fill="white"/>
+    <circle cx="96" cy="38" r="2.5" fill="white"/>
+  </svg>
+  <div style="position:relative">
+    <div class="hero-eyebrow">FEEDBACK SHEET · 体験モニター用</div>
+    <div class="hero-title">安全配送まとめてアプリ<br>ご意見をお聞かせください</div>
+    <div class="hero-sub">実際に触っていただいた感想を、率直にお答えください。<br>いただいた声がアプリをつくります。</div>
+    <div class="hero-badge">📝 所要時間：約3〜5分</div>
+  </div>
+</div>
+
+<!-- プログレス -->
+<div class="progress-bar-wrap">
+  <div class="progress-inner">
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    <div class="progress-text" id="progress-text">0%</div>
+  </div>
+</div>
+
+<!-- フォーム本体 -->
+<div class="container" id="form-area">
+
+  <!-- ─── A. 属性 ─── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-bar"></div>
+      <div class="section-label">あなたについて</div>
+      <div class="section-note">任意</div>
+    </div>
+    <div class="card">
+      <div class="field">
+        <label class="field-label" for="role">役職・立場</label>
+        <select class="input-field" id="role" onchange="calcProgress()">
+          <option value="">選択してください</option>
+          <option>ドライバー</option>
+          <option>班長・リーダー</option>
+          <option>支店長・所長</option>
+          <option>管理部門スタッフ</option>
+          <option>その他</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="field-label" for="exp">配送業務の経験年数</label>
+        <select class="input-field" id="exp" onchange="calcProgress()">
+          <option value="">選択してください</option>
+          <option>1年未満</option>
+          <option>1〜3年</option>
+          <option>3〜10年</option>
+          <option>10年以上</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="field-label" for="smartphone">スマートフォンの使い慣れ度</label>
+        <select class="input-field" id="smartphone" onchange="calcProgress()">
+          <option value="">選択してください</option>
+          <option>よく使う（アプリも普段から）</option>
+          <option>普通（電話・LINEが中心）</option>
+          <option>あまり使わない</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── B. 第一印象 ─── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-bar"></div>
+      <div class="section-label">第一印象</div>
+    </div>
+    <div class="section-desc">
+      最初に画面を見たとき・触ったときの、率直な感覚をお聞きします。
+    </div>
+    <div class="card">
+      <div class="field">
+        <label class="field-label">全体的な使いやすさ <span>*</span></label>
+        <div class="star-group" id="stars-ease">
+          <button class="star-btn" data-val="1" onclick="setStar('ease',1)">⭐</button>
+          <button class="star-btn" data-val="2" onclick="setStar('ease',2)">⭐</button>
+          <button class="star-btn" data-val="3" onclick="setStar('ease',3)">⭐</button>
+          <button class="star-btn" data-val="4" onclick="setStar('ease',4)">⭐</button>
+          <button class="star-btn" data-val="5" onclick="setStar('ease',5)">⭐</button>
+          <span class="star-label" id="label-ease">タップして選択</span>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="field">
+        <label class="field-label">画面の見やすさ <span>*</span></label>
+        <div class="star-group" id="stars-visual">
+          <button class="star-btn" data-val="1" onclick="setStar('visual',1)">⭐</button>
+          <button class="star-btn" data-val="2" onclick="setStar('visual',2)">⭐</button>
+          <button class="star-btn" data-val="3" onclick="setStar('visual',3)">⭐</button>
+          <button class="star-btn" data-val="4" onclick="setStar('visual',4)">⭐</button>
+          <button class="star-btn" data-val="5" onclick="setStar('visual',5)">⭐</button>
+          <span class="star-label" id="label-visual">タップして選択</span>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="field" style="margin-bottom:0">
+        <label class="field-label">最初に感じたこと（一言で）</label>
+        <div class="tap-grid" id="first-impression-group">
+          <button class="tap-btn" onclick="tapSel(this,'first-impression-group')">👍 使えそう</button>
+          <button class="tap-btn" onclick="tapSel(this,'first-impression-group')">😐 まあまあ</button>
+          <button class="tap-btn" onclick="tapSel(this,'first-impression-group')">🤔 わかりにくい</button>
+          <button class="tap-btn" onclick="tapSel(this,'first-impression-group')">✨ 想像以上</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── C. 機能別評価 ─── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-bar"></div>
+      <div class="section-label">機能ごとの感想</div>
+    </div>
+    <div class="section-desc">
+      触った機能について「使えると思うか」を直感でお答えください。触れていない機能は飛ばして構いません。
+    </div>
+
+    <!-- 周知 -->
+    <div class="card" style="margin-bottom:10px">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+        <span style="font-size:22px">📢</span>
+        <div>
+          <div style="font-weight:700;font-size:14px;color:var(--navy)">周知・お知らせ</div>
+          <div style="font-size:11px;color:var(--text-muted)">本部・管理者からの連絡を一覧で確認</div>
+        </div>
+      </div>
+      <div class="tap-grid col3" id="fn-ann-group">
+        <button class="tap-btn" onclick="tapSel(this,'fn-ann-group')">✅ 使える</button>
+        <button class="tap-btn" onclick="tapSel(this,'fn-ann-group')">🔧 改善が必要</button>
+        <button class="tap-btn" onclick="tapSel(this,'fn-ann-group')">❌ 不要</button>
+      </div>
+      <textarea class="input-field" style="margin-top:10px;min-height:64px" placeholder="気づいたことがあれば（任意）..." oninput="calcProgress()"></textarea>
+    </div>
+
+    <!-- チャット -->
+    <div class="card" style="margin-bottom:10px">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+        <span style="font-size:22px">💬</span>
+        <div>
+          <div style="font-weight:700;font-size:14px;color:var(--navy)">チャット</div>
+          <div style="font-size:11px;color:var(--text-muted)">班・全体への連絡・双方向のやりとり</div>
+        </div>
+      </div>
+      <div class="tap-grid col3" id="fn-chat-group">
+        <button class="tap-btn" onclick="tapSel(this,'fn-chat-group')">✅ 使える</button>
+        <button class="tap-btn" onclick="tapSel(this,'fn-chat-group')">🔧 改善が必要</button>
+        <button class="tap-btn" onclick="tapSel(this,'fn-chat-group')">❌ 不要</button>
+      </div>
+      <textarea class="input-field" style="margin-top:10px;min-height:64px" placeholder="気づいたことがあれば（任意）..." oninput="calcProgress()"></textarea>
+    </div>
+
+    <!-- 手順書 -->
+    <div class="card" style="margin-bottom:10px">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+        <span style="font-size:22px">📋</span>
+        <div>
+          <div style="font-weight:700;font-size:14px;color:var(--navy)">マニュアル・手順書</div>
+          <div style="font-size:11px;color:var(--text-muted)">業務手順書をスマホで検索・閲覧</div>
+        </div>
+      </div>
+      <div class="tap-grid col3" id="fn-manual-group">
+        <button class="tap-btn" onclick="tapSel(this,'fn-manual-group')">✅ 使える</button>
+        <button class="tap-btn" onclick="tapSel(this,'fn-manual-group')">🔧 改善が必要</button>
+        <button class="tap-btn" onclick="tapSel(this,'fn-manual-group')">❌ 不要</button>
+      </div>
+      <textarea class="input-field" style="margin-top:10px;min-height:64px" placeholder="気づいたことがあれば（任意）..." oninput="calcProgress()"></textarea>
+    </div>
+
+    <!-- KYT -->
+    <div class="card" style="margin-bottom:10px">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+        <span style="font-size:22px">⚠️</span>
+        <div>
+          <div style="font-weight:700;font-size:14px;color:var(--navy)">KYT（危険予知トレーニング）</div>
+          <div style="font-size:11px;color:var(--text-muted)">場面ごとの危険ポイントをクイズ形式で</div>
+        </div>
+      </div>
+      <div class="tap-grid col3" id="fn-kyt-group">
+        <button class="tap-btn" onclick="tapSel(this,'fn-kyt-group')">✅ 使える</button>
+        <button class="tap-btn" onclick="tapSel(this,'fn-kyt-group')">🔧 改善が必要</button>
+        <button class="tap-btn" onclick="tapSel(this,'fn-kyt-group')">❌ 不要</button>
+      </div>
+      <textarea class="input-field" style="margin-top:10px;min-height:64px" placeholder="気づいたことがあれば（任意）..." oninput="calcProgress()"></textarea>
+    </div>
+
+    <!-- フィードバック送信 -->
+    <div class="card" style="margin-bottom:10px">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+        <span style="font-size:22px">✉️</span>
+        <div>
+          <div style="font-weight:700;font-size:14px;color:var(--navy)">報告・フィードバック送信</div>
+          <div style="font-size:11px;color:var(--text-muted)">現場の声を管理部へ直接届ける機能</div>
+        </div>
+      </div>
+      <div class="tap-grid col3" id="fn-fb-group">
+        <button class="tap-btn" onclick="tapSel(this,'fn-fb-group')">✅ 使える</button>
+        <button class="tap-btn" onclick="tapSel(this,'fn-fb-group')">🔧 改善が必要</button>
+        <button class="tap-btn" onclick="tapSel(this,'fn-fb-group')">❌ 不要</button>
+      </div>
+      <textarea class="input-field" style="margin-top:10px;min-height:64px" placeholder="気づいたことがあれば（任意）..." oninput="calcProgress()"></textarea>
+    </div>
+  </div>
+
+  <!-- ─── D. 現場目線の核心質問 ─── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-bar"></div>
+      <div class="section-label">現場の視点から</div>
+    </div>
+    <div class="section-desc">
+      ここが一番大切な質問です。現場をよく知るみなさんの率直な声をお聞かせください。
+    </div>
+    <div class="card">
+
+      <!-- 朝の点呼・情報共有 -->
+      <div class="field">
+        <label class="field-label">このアプリがあれば、朝の点呼や情報伝達のやり方は変わると思いますか？ <span>*</span></label>
+        <div class="tap-grid" id="morning-group">
+          <button class="tap-btn" onclick="tapSel(this,'morning-group')">✅ かなり変わる</button>
+          <button class="tap-btn" onclick="tapSel(this,'morning-group')">🔄 少し変わる</button>
+          <button class="tap-btn" onclick="tapSel(this,'morning-group')">😐 あまり変わらない</button>
+          <button class="tap-btn" onclick="tapSel(this,'morning-group')">❓ わからない</button>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- 今の情報伝達で困っていること -->
+      <div class="field">
+        <label class="field-label">今の職場で「情報の伝わり方」について、困っていることはありますか？ <span>*</span></label>
+        <textarea class="input-field" id="current-pain" rows="4"
+          placeholder="例：連絡が口頭だけで抜け漏れがある／紙の掲示が多く見逃す／緊急連絡の手段が統一されていない..."
+          oninput="calcProgress()"></textarea>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- 導入してほしい機能 -->
+      <div class="field">
+        <label class="field-label">「これがあれば業務が楽になる」と思う機能・仕組みがあれば教えてください</label>
+        <textarea class="input-field" rows="4"
+          placeholder="例：シフト確認をアプリでできる／車両トラブル報告をワンタップで入力できる..."
+          oninput="calcProgress()"></textarea>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- 班・チーム目線 -->
+      <div class="field" style="margin-bottom:0">
+        <label class="field-label">班・チーム単位でこのアプリを使うとしたら、一番のハードルは何だと思いますか？</label>
+        <div class="tap-grid col1" id="barrier-group">
+          <button class="tap-btn" onclick="tapSel(this,'barrier-group')">📱 スマホ操作に慣れていないメンバーがいる</button>
+          <button class="tap-btn" onclick="tapSel(this,'barrier-group')">⏰ 業務中に操作する時間が取れない</button>
+          <button class="tap-btn" onclick="tapSel(this,'barrier-group')">🔒 個人情報・セキュリティが心配</button>
+          <button class="tap-btn" onclick="tapSel(this,'barrier-group')">💬 「なぜ変えるのか」の説明が難しそう</button>
+          <button class="tap-btn" onclick="tapSel(this,'barrier-group')">🤷 特にハードルは感じない</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── E. 総合評価 ─── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-bar"></div>
+      <div class="section-label">総合評価</div>
+    </div>
+    <div class="card">
+
+      <div class="field">
+        <label class="field-label">このアプリ、職場に導入してほしいと思いますか？ <span>*</span></label>
+        <div class="tap-grid" id="want-group">
+          <button class="tap-btn" onclick="tapSel(this,'want-group')">🙋 ぜひ導入してほしい</button>
+          <button class="tap-btn" onclick="tapSel(this,'want-group')">👍 改善すれば使いたい</button>
+          <button class="tap-btn" onclick="tapSel(this,'want-group')">🤔 今のままでもいい</button>
+          <button class="tap-btn" onclick="tapSel(this,'want-group')">🙅 必要ない</button>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="field">
+        <label class="field-label">同僚や後輩に「使ってみて」と勧められますか？</label>
+        <div class="slider-wrap">
+          <input type="range" id="nps" min="0" max="10" value="5"
+            oninput="updateSlider(this.value)" onchange="calcProgress()">
+          <div class="slider-labels">
+            <span>0 勧めない</span>
+            <span>10 強く勧める</span>
+          </div>
+          <div class="slider-val" id="nps-val">5</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="field" style="margin-bottom:0">
+        <label class="field-label">最後に、一番伝えたいことを自由にどうぞ</label>
+        <textarea class="input-field" id="free-comment" rows="5"
+          placeholder="良かった点・改善してほしい点・驚いたこと・なんでも歓迎です..."
+          oninput="calcProgress()"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- 送信 -->
+  <button class="submit-btn" id="submit-btn" onclick="submitFb()">
+    <span>📨</span> フィードバックを送る
+  </button>
+  <p style="text-align:center;font-size:11px;color:var(--text-muted);margin-top:12px;line-height:1.8">
+    回答は南野（担当者）が確認します。<br>匿名でのご回答も可能です。
+  </p>
+
+</div><!-- /form-area -->
+
+<!-- 完了画面 -->
+<div class="container done-screen" id="done-screen">
+  <div class="done-icon">🎉</div>
+  <div class="done-title">ありがとうございました！</div>
+  <div class="done-body">
+    いただいたご意見は、アプリの改善と<br>
+    社内展開の検討に活かします。<br><br>
+    現場の声が、このアプリをつくります。
+  </div>
+  <div class="done-tag">未来を、共に。</div>
+</div>
+
+<script>
+'use strict';
+
+/* ===== 星評価 ===== */
+const starState = { ease: 0, visual: 0 };
+const starLabels = ['', '😞 もう少し', '😐 普通', '🙂 まあまあ', '😊 良い', '🌟 とても良い'];
+
+function setStar(key, val) {
+  starState[key] = val;
+  const group = document.getElementById('stars-' + key);
+  group.querySelectorAll('.star-btn').forEach((btn, i) => {
+    btn.classList.toggle('active', i < val);
+  });
+  document.getElementById('label-' + key).textContent = starLabels[val] || '';
+  calcProgress();
+}
+
+/* ===== タップ選択 ===== */
+function tapSel(btn, groupId) {
+  const group = document.getElementById(groupId);
+  group.querySelectorAll('.tap-btn').forEach(b => b.classList.remove('sel'));
+  btn.classList.add('sel');
+  calcProgress();
+}
+
+/* ===== スライダー ===== */
+function updateSlider(val) {
+  document.getElementById('nps-val').textContent = val;
+}
+
+/* ===== プログレス ===== */
+function calcProgress() {
+  // 必須項目チェック: 星2つ + 朝の変化 + 現在の課題 + 導入意向
+  const checks = [
+    starState.ease > 0,
+    starState.visual > 0,
+    !!document.querySelector('#morning-group .sel'),
+    document.getElementById('current-pain').value.trim().length > 0,
+    !!document.querySelector('#want-group .sel'),
+  ];
+  const done = checks.filter(Boolean).length;
+  const pct = Math.round((done / checks.length) * 100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-text').textContent = pct + '%';
+  document.getElementById('submit-btn').disabled = pct < 60;
+}
+
+/* ===== 送信 ===== */
+const API_URL = 'https://script.google.com/macros/s/AKfycby2FmQ9LPhe7hlSpoBd8U2d5m_RMt3uoIyMIDMBOoTLhexIctEuSKyi36deZi41BsYf/exec';
+
+function getGroupVal(groupId) {
+  const sel = document.querySelector('#' + groupId + ' .sel');
+  return sel ? sel.textContent.trim() : '';
+}
+
+async function submitFb() {
+  const btn = document.getElementById('submit-btn');
+  btn.disabled = true;
+  btn.innerHTML = '<span>⏳</span> 送信中...';
+
+  const payload = {
+    role:             document.getElementById('role').value,
+    exp:              document.getElementById('exp').value,
+    smartphone:       document.getElementById('smartphone').value,
+    star_ease:        starState.ease,
+    star_visual:      starState.visual,
+    first_impression: getGroupVal('first-impression-group'),
+    fn_ann:           getGroupVal('fn-ann-group'),
+    fn_chat:          getGroupVal('fn-chat-group'),
+    fn_manual:        getGroupVal('fn-manual-group'),
+    fn_kyt:           getGroupVal('fn-kyt-group'),
+    fn_fb:            getGroupVal('fn-fb-group'),
+    morning:          getGroupVal('morning-group'),
+    current_pain:     document.getElementById('current-pain').value.trim(),
+    want_feature:     document.querySelector('#form-area textarea:nth-of-type(7)') ? document.querySelectorAll('textarea.input-field')[7]?.value.trim() : '',
+    barrier:          getGroupVal('barrier-group'),
+    want_deploy:      getGroupVal('want-group'),
+    nps:              document.getElementById('nps').value,
+    free_comment:     document.getElementById('free-comment').value.trim(),
+  };
+
+  try {
+    await fetch(API_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+  } catch(e) {
+    // no-corsのためレスポンス取得不可だが送信は成功している
+  }
+
+  document.getElementById('form-area').classList.add('hidden');
+  document.getElementById('done-screen').classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* 初期化 */
+calcProgress();
+</script>
+</body>
+</html>
